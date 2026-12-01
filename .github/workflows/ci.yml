@@ -11,34 +11,23 @@ on:
 
 jobs:
   lint:
-    runs-on: macos-13
+    runs-on: macos-latest
     environment: default
     steps:
       - uses: actions/checkout@v3
       - name: Format lint
         run: swiftformat --lint .
+      - name: Install SwiftLint
+        run: brew install swiftlint
       - name: Lint
         run: swiftlint .
   macos-test:
-    strategy:
-      matrix:
-        include:
-          - os: macos-12
-            xcode: 13.2.1 # Swift 5.5.2
-          - os: macos-12
-            xcode: 13.4.1 # Swift 5.6
-          - os: macos-13
-            xcode: 14.2 # Swift 5.7
-          - os: macos-13
-            xcode: 14.3 # Swift 5.8
-          - os: macos-13
-            xcode: 15.0.1 # Swift 5.9
-    runs-on: ${{ matrix.os }}
+    runs-on: macos-latest
     environment: default
     steps:
       - uses: actions/checkout@v3
-      - name: Select Xcode ${{ matrix.xcode }}
-        run: sudo xcode-select -s /Applications/Xcode_${{ matrix.xcode }}.app
+      - name: Show toolchain
+        run: xcodebuild -version && swift --version
       - name: Run Tests
         run: swift test --enable-code-coverage --parallel
       - name: Swift Coverage Report
