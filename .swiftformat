@@ -2,7 +2,7 @@
 --redundanttype explicit
 --swiftversion 5.6
 --maxwidth 120
---header "{file}\nAnySortComparator\n\n\nMIT License\n\nCopyright © {year} Andrew Roan"
+--header "{file}\nAnySortComparator\n\n\nMIT License\n\nCopyright © 2023 Andrew Roan"
 --allman false
 --wraparguments before-first
 --wrapcollections before-first
