@@ -21,7 +21,7 @@ final class AnySortComparatorTests: XCTestCase {
         -8,
     ]
 
-    func testMutateErasedOrder() throws {
+    func testMutateErasedOrder() {
         var comparator = KeyPathComparator(\Int.self)
         var erasedComparator = AnySortComparator(KeyPathComparator(\Int.self))
 
@@ -60,7 +60,7 @@ final class AnySortComparatorTests: XCTestCase {
         )
     }
 
-    func testForwardVersusReverse() throws {
+    func testForwardVersusReverse() {
         let forward = AnySortComparator(KeyPathComparator(\Int.self, order: .forward))
         let reverse = AnySortComparator(KeyPathComparator(\Int.self, order: .reverse))
 
